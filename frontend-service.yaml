@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: project3-frontend-svc
+  namespace: project3-test
+spec:
+  selector:
+    app: project3-frontend
+  ports:
+    - port: 80
+      targetPort: 80
+

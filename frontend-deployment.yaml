@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: project3-frontend
+  namespace: project3-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: project3-frontend
+  template:
+    metadata:
+      labels:
+        app: project3-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: anandmathew2298/project3-frontend:v1
+        ports:
+        - containerPort: 80
+

@@ -1,0 +1,20 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: project3-frontend-ingress
+  namespace: project3-test
+  annotations:
+    traefik.ingress.kubernetes.io/router.priority: "100" # Lower priority
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: project3.anandmathew.site
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: project3-frontend-svc
+            port:
+              number: 80
